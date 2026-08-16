@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Project Submission Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #000a1e;
+            --primary-teal: #006b5f;
+            --primary-light: #f9f9ff;
+            --border-color: #c4c6cf;
+            --text-primary: #000a1e;
+            --text-secondary: #44474e;
+            --text-tertiary: #111c2d;
+            --input-bg: #f9f9ff;
+            --bg-light: #e7eeff;
+            --bg-green: #4edea3;
+            --green-light: rgba(111, 251, 190, 0.2);
+            --footer-bg: #263143;
+            --footer-text: #d8e3fb;
+            --shadow: 0px 4px 24px -4px rgba(0, 10, 30, 0.08);
+            --shadow-light: 0px 1px_2px_0px_rgba(0,0,0,0.05);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            background: linear-gradient(90deg, #f9f9ff 0%, #ffffff 100%);
+        }
+
+        /* Header & Navigation */
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--primary-light);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .topnav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary-dark);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-teal);
+            border-bottom: 2px solid var(--primary-teal);
+            padding-bottom: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-teal);
+        }
+
+        .nav-btn {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #111a2e;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 110px 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            min-height: 720px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.96px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #f0f3ff;
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            padding: 5px 13px;
+            margin-bottom: 28px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.28px;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-teal);
+            border-radius: 50%;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 576px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 12px 48px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0px 4px 6px -1px rgba(0, 10, 30, 0.2), 0px 2px 4px -2px rgba(0, 10, 30, 0.2);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #111a2e;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-teal);
+            border: 1px solid var(--primary-teal);
+            padding: 12px 49px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 107, 95, 0.1);
+        }
+
+        .hero-image {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: white;
+            border-top: 1px solid rgba(196, 198, 207, 0.3);
+            border-bottom: 1px solid rgba(196, 198, 207, 0.3);
+            padding: 81px 192px;
+            position: relative;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .form-container {
+            max-width: 896px;
+            margin: 0 auto;
+            padding: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 48px;
+        }
+
+        .form-time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--green-light);
+            border: 1px solid var(--bg-green);
+            border-radius: 9999px;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-teal);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            letter-spacing: -0.32px;
+        }
+
+        .form-description {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.5;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 49px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-section-group {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .form-section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(196, 198, 207, 0.5);
+            padding-bottom: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.28px;
+        }
+
+        .form-label .required {
+            color: #e63946;
+        }
+
+        .form-input,
+        .form-select {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-tertiary);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(0, 107, 95, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23111c2d' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 9px center;
+            background-size: 24px;
+            padding-right: 40px;
+        }
+
+        .error-message {
+            font-size: 13px;
+            color: #e63946;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.error .form-input,
+        .form-group.error .form-select {
+            border-color: #e63946;
+            background-color: rgba(230, 57, 70, 0.05);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 48px;
+            padding-top: 12px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 12px 80px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-submit:hover {
+            background-color: #111a2e;
+        }
+
+        .btn-submit:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Success State */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-state.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #d1fae5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .btn-submit-again {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.28px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-submit-again:hover {
+            background-color: #005550;
+        }
+
+        /* Error State */
+        .error-state {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: rgba(230, 57, 70, 0.05);
+            border: 1px solid rgba(230, 57, 70, 0.2);
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .error-state.show {
+            display: block;
+        }
+
+        .error-state-message {
+            color: #e63946;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .footer-copyright {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            opacity: 0.8;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding: 80px 32px;
+            }
+
+            .form-section {
+                padding: 60px 32px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+
+            .topnav-container {
+                padding: 0 32px;
+            }
+
+            .nav-links {
+                gap: 32px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 24px;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+                letter-spacing: -0.72px;
+            }
+
+            .hero-image {
+                height: 350px;
+            }
+
+            .topnav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                gap: 24px;
+                font-size: 12px;
+                margin: 16px 0;
+            }
+
+            .form-section {
+                padding: 48px 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 32px;
+            }
+
+            .form-actions {
+                justify-content: center;
+            }
+
+            .footer-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 28px;
+                letter-spacing: -0.56px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-logo-text {
+                font-size: 18px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .form-section-title {
+                font-size: 20px;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .btn-submit {
+                padding: 12px 40px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Icon SVG Helper */
+        .icon-arrow {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="topnav">
+        <div class="topnav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">📚</div>
+                <div class="nav-logo-text">CSE Department</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#guidelines">Guidelines</a></li>
+                <li><a href="#domains">Project Domains</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-btn" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">
+                Submit Project
+                <svg class="icon-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6H10M10 6L6 2M10 6L6 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main id="home">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span>2026 Academic Year • CSE Department</span>
+                </div>
+                <h1>Student Project<br>Submission Portal</h1>
+                <p class="hero-description">
+                    A centralized academic platform for Computer Science and Engineering students to securely submit, track, and archive their capstone and semester projects for faculty review.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">
+                        Submit Your Project
+                        <svg class="icon-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 6H10M10 6L6 2M10 6L6 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="btn-secondary" onclick="alert('Guidelines will be available soon!')">
+                        View Guidelines
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://www.figma.com/api/mcp/asset/e516d608-1d34-4ffd-807b-19dd8a62770f.png" alt="Project Portal Illustration">
+            </div>
+        </section>
+    </main>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <div class="form-header">
+                <div class="form-time-badge">
+                    ✓ Takes ~2-3 mins
+                </div>
+                <h2 class="form-title">Submit Your Project Details</h2>
+                <p class="form-description">
+                    Please ensure all academic details are accurate before final submission. This data will be routed to your faculty mentor.
+                </p>
+            </div>
+
+            <div class="error-state" id="errorState">
+                <div class="error-state-message" id="errorMessage"></div>
+            </div>
+
+            <div class="form-card">
+                <form id="projectForm" onsubmit="handleFormSubmit(event)">
+                    <!-- Student Information Section -->
+                    <div class="form-section-group">
+                        <h3 class="form-section-title">1. Student Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" class="form-input" placeholder="Jane Doe" required>
+                                <div class="error-message">Please enter your name.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email ID <span class="required">*</span></label>
+                                <input type="email" id="email" class="form-input" placeholder="jdoe@university.edu" required>
+                                <div class="error-message">Please enter a valid email address.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Year <span class="required">*</span></label>
+                                <select id="year" class="form-select" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                                <div class="error-message">Please select your year.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Section <span class="required">*</span></label>
+                                <select id="section" class="form-select" required>
+                                    <option value="">Select Section</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                </select>
+                                <div class="error-message">Please select your section.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mobile Number <span class="required">*</span></label>
+                                <input type="tel" id="mobile" class="form-input" placeholder="Enter your mobile number" required>
+                                <div class="error-message">Please enter your mobile number.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Information Section -->
+                    <div class="form-section-group">
+                        <h3 class="form-section-title">2. Project Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label class="form-label">Project Title <span class="required">*</span></label>
+                                <input type="text" id="projectTitle" class="form-input" placeholder="e.g. Distributed Consensus in IoT Networks" required>
+                                <div class="error-message">Please enter your project title.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Project Mentor <span class="required">*</span></label>
+                                <input type="text" id="projectMentor" class="form-input" placeholder="Select or enter mentor name" required>
+                                <div class="error-message">Please enter your project mentor.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Technology Used <span class="required">*</span></label>
+                                <input type="text" id="technology" class="form-input" placeholder="e.g. Python, React, Node.js" required>
+                                <div class="error-message">Please enter the technology used.</div>
+                            </div>
+                            <div class="form-group full">
+                                <label class="form-label">GitHub Repository Link</label>
+                                <input type="url" id="github" class="form-input" placeholder="https://github.com/username/repo">
+                                <div class="error-message">Please enter a valid GitHub repository URL.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            Submit Project
+                            <svg class="icon-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 6H10M10 6L6 2M10 6L6 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success State -->
+                <div class="success-state" id="successState">
+                    <div class="success-icon">✓</div>
+                    <h3 class="success-title">Submitted Successfully!</h3>
+                    <p class="success-message">Your project details have been submitted successfully.</p>
+                    <button class="btn-submit-again" onclick="resetForm()">
+                        Submit Another Project
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <h3 class="footer-title">CSE Department</h3>
+        <p class="footer-copyright">© 2024 Computer Science & Engineering Department. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#faculty">Faculty Portal</a>
+            <a href="#research">Institutional Research</a>
+        </div>
+    </footer>
+
+    <script>
+        // Apps Script URL - Replace with your deployed URL
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0FiXDW7fPDwR7m8OpoRbyyQMO3l2ZdMJ0wQv2S8Oyk6Zd0RpQyDUKzHj8s5FcqVaTKg/exec";
+
+        // Form validation
+        const form = document.getElementById('projectForm');
+        const successState = document.getElementById('successState');
+        const errorState = document.getElementById('errorState');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateMobile(phone) {
+            const re = /^[0-9]{10}$/;
+            return re.test(phone.replace(/\D/g, ''));
+        }
+
+        function validateGithubUrl(url) {
+            if (!url) return true; // Optional field
+            try {
+                new URL(url);
+                return url.includes('github.com');
+            } catch {
+                return false;
+            }
+        }
+
+        function showFieldError(fieldId, show = true) {
+            const field = document.getElementById(fieldId);
+            const group = field.closest('.form-group');
+            if (show) {
+                group.classList.add('error');
+            } else {
+                group.classList.remove('error');
+            }
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const year = document.getElementById('year').value;
+            const section = document.getElementById('section').value;
+            const mobile = document.getElementById('mobile').value.trim();
+            const projectTitle = document.getElementById('projectTitle').value.trim();
+            const projectMentor = document.getElementById('projectMentor').value.trim();
+            const technology = document.getElementById('technology').value.trim();
+            const github = document.getElementById('github').value.trim();
+
+            // Reset all errors
+            document.querySelectorAll('.form-group').forEach(group => group.classList.remove('error'));
+            errorState.classList.remove('show');
+
+            // Validate Full Name
+            if (!fullName) {
+                showFieldError('fullName');
+                isValid = false;
+            }
+
+            // Validate Email
+            if (!email || !validateEmail(email)) {
+                showFieldError('email');
+                isValid = false;
+            }
+
+            // Validate Year
+            if (!year) {
+                showFieldError('year');
+                isValid = false;
+            }
+
+            // Validate Section
+            if (!section) {
+                showFieldError('section');
+                isValid = false;
+            }
+
+            // Validate Mobile
+            if (!mobile || !validateMobile(mobile)) {
+                showFieldError('mobile');
+                isValid = false;
+            }
+
+            // Validate Project Title
+            if (!projectTitle) {
+                showFieldError('projectTitle');
+                isValid = false;
+            }
+
+            // Validate Project Mentor
+            if (!projectMentor) {
+                showFieldError('projectMentor');
+                isValid = false;
+            }
+
+            // Validate Technology
+            if (!technology) {
+                showFieldError('technology');
+                isValid = false;
+            }
+
+            // Validate GitHub URL (optional but if provided, must be valid)
+            if (github && !validateGithubUrl(github)) {
+                showFieldError('github');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function showSuccess() {
+            form.style.display = 'none';
+            successState.classList.add('show');
+            document.querySelector('.form-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message || 'Something went wrong. Please try again.';
+            errorState.classList.add('show');
+            document.querySelector('.form-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetForm() {
+            form.reset();
+            form.style.display = 'block';
+            successState.classList.remove('show');
+            errorState.classList.remove('show');
+            document.querySelectorAll('.form-group').forEach(group => group.classList.remove('error'));
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                showError('Please fill in all required fields correctly.');
+                return;
+            }
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const year = document.getElementById('year').value;
+            const section = document.getElementById('section').value;
+            const mobile = document.getElementById('mobile').value.trim();
+            const projectTitle = document.getElementById('projectTitle').value.trim();
+            const projectMentor = document.getElementById('projectMentor').value.trim();
+            const technology = document.getElementById('technology').value.trim();
+            const github = document.getElementById('github').value.trim();
+
+            // Build the URL with query parameters
+            const url = SCRIPT_URL + "?" + new URLSearchParams({
+                name: fullName,
+                year: year,
+                section: section,
+                email: email,
+                phone: mobile,
+                projectTitle: projectTitle,
+                projectMentor: projectMentor,
+                technology: technology,
+                github: github
+            });
+
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Send the request
+            fetch(url, {
+                method: "GET",
+                mode: "no-cors"
+            })
+            .then((response) => {
+                // With no-cors, we can't check status but we know the request was sent
+                console.log('Request sent successfully');
+                // Wait a moment for the server to process, then show success
+                setTimeout(() => {
+                    showSuccess();
+                }, 500);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Project <svg class="icon-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 6H10M10 6L6 2M10 6L6 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                showError('Something went wrong. Please check your internet connection and try again.');
+            });
+        }
+
+        // Remove error styling when user starts typing
+        document.querySelectorAll('.form-input, .form-select').forEach(field => {
+            field.addEventListener('input', function() {
+                const group = this.closest('.form-group');
+                group.classList.remove('error');
+            });
+
+            field.addEventListener('change', function() {
+                const group = this.closest('.form-group');
+                group.classList.remove('error');
+            });
+        });
+
+        // Set active nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
